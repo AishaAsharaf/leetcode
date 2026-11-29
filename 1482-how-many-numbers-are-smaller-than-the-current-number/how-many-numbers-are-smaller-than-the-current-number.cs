@@ -1,23 +1,22 @@
 public class Solution {
     public int[] SmallerNumbersThanCurrent(int[] nums) {
+       
+       int[] temp = new int[101];
 
-        Dictionary<int,int> dict = new Dictionary<int,int>();
+       for(int i =0;i<nums.Length;i++){
+          temp[nums[i]]++;
+       }
 
-        int[] temp = nums.ToArray();
-        Array.Sort(temp);
+       for(int i =0;i<nums.Length;i++){
+          int sum = 0;
+          int val = nums[i];
+          for(int j =0;j<val;j++){
+              sum = sum + temp[j];
+          
+          }
+          nums[i] =  sum;
+       }
 
-        for(int i = 0; i<temp.Length;i++){
-            if(!dict.ContainsKey(temp[i])){
-                dict[temp[i]] = i;
-            }
-        }
-
-         for(int i = 0; i<nums.Length;i++){
-            if(dict.ContainsKey(nums[i])){
-                temp[i] = dict[nums[i]];
-            }
-        }
-        
-        return temp;
+       return nums;
     }
 }
