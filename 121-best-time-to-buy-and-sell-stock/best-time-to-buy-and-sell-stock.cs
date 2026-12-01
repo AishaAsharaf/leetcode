@@ -10,10 +10,9 @@ public class Solution {
               diff = prices[j] - prices[i];
               max = Math.Max(max,diff);
             }else{
-                i = j;
+              i = j;
             }
             j++;
-
         }
         return max;
     }
